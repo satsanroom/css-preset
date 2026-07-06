@@ -1,0 +1,14 @@
+{
+  "id": "scroll-reveal-fade-up",
+  "name": "フェードアップ出現（スタッガー）",
+  "nameEn": "Fade Up Reveal (Stagger)",
+  "category": "scroll-reveal",
+  "tags": ["fade", "stagger", "IntersectionObserver", "LP定番"],
+  "description": "スクロールで要素が下からふわっと出現する定番演出。兄弟要素は transition-delay で時間差（スタッガー）をつける。",
+  "source": { "type": "original", "url": null, "title": null },
+  "addedAt": "2026-07-06",
+  "js": true,
+  "reducedMotion": true,
+  "browserNotes": "",
+  "usage": "LPの各セクション見出し・カード群の出現に。is-visible 付与型なので任意の要素に流用できる。"
+}

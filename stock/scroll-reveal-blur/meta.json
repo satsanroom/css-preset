@@ -1,0 +1,18 @@
+{
+  "id": "scroll-reveal-blur",
+  "name": "ブラーリビール（ぽわっと出現）",
+  "nameEn": "Blur Reveal",
+  "category": "scroll-reveal",
+  "tags": ["blur", "filter", "IntersectionObserver", "高級感"],
+  "description": "opacity + blur + わずかな scale で「ぽわっと」焦点が合うように出現する。移動を伴わないため落ち着いた高級感が出る。",
+  "source": {
+    "type": "research",
+    "url": "https://ics.media/entry/250221/",
+    "title": "CSSひとつで印象が変わる！ スクロールでふわっと出るアニメーション — ICS MEDIA"
+  },
+  "addedAt": "2026-07-07",
+  "js": true,
+  "reducedMotion": true,
+  "browserNotes": "blur は大面積に多用すると描画コストが上がるため、出現時のみに限定する。",
+  "usage": "写真主体のLP・美容/ブランド系サイトの画像やキャッチコピーの出現に。フェードアップと使い分ける。"
+}

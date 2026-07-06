@@ -1,0 +1,18 @@
+{
+  "id": "loading-spinner-steps",
+  "name": "単一要素スピナー（8段階回転）",
+  "nameEn": "Single Element Steps Spinner",
+  "category": "loading",
+  "tags": ["spinner", "steps", "conic-gradient", "追加DOM不要"],
+  "description": "div 1個で iOS 風の8本バースピナーを作る。conic-gradient のマスクで末尾に向かって薄くし、steps(8) でカチカチとした計器らしい回転にする。",
+  "source": {
+    "type": "research",
+    "url": "https://css-tricks.com/single-element-loaders-the-spinner/",
+    "title": "Single Element Loaders: The Spinner — CSS-Tricks（Temani Afif）"
+  },
+  "addedAt": "2026-07-07",
+  "js": false,
+  "reducedMotion": true,
+  "browserNotes": "",
+  "usage": "フォーム送信中・コンテンツ読み込み中の表示に。色は currentColor で親から継承、サイズは width だけで調整できる。"
+}

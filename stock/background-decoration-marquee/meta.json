@@ -1,0 +1,18 @@
+{
+  "id": "background-decoration-marquee",
+  "name": "無限マーキー（ロゴ・キーワード帯）",
+  "nameEn": "Infinite Marquee",
+  "category": "background-decoration",
+  "tags": ["marquee", "keyframes", "mask-image", "CSSのみ"],
+  "description": "トラックを2つ複製し、flex の gap 込みの距離を translateX で流し続ける継ぎ目のない無限ループ。両端は mask-image のグラデーションでフェードさせる。",
+  "source": {
+    "type": "research",
+    "url": "https://ryanmulligan.dev/blog/css-marquee/",
+    "title": "The Infinite Marquee — Ryan Mulligan"
+  },
+  "addedAt": "2026-07-07",
+  "js": false,
+  "reducedMotion": true,
+  "browserNotes": "",
+  "usage": "クライアントロゴ帯・実績キーワード帯・セクション間のあしらいに。--duration で速度、--gap で間隔を調整。"
+}

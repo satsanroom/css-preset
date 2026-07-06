@@ -1,0 +1,18 @@
+{
+  "id": "text-stagger-letters",
+  "name": "1文字ずつ出現するテキスト",
+  "nameEn": "Per-letter Staggered Text",
+  "category": "text",
+  "tags": ["stagger", "カスタムプロパティ", "見出し向け", "FV演出"],
+  "description": "各文字に --index を渡し、animation-delay: calc(var(--index) * 0.05s) で波及させるスタガーの定石。本文は aria-label で読ませ、装飾スパンは aria-hidden にする。",
+  "source": {
+    "type": "research",
+    "url": "https://ics.media/entry/250131/",
+    "title": "HTMLとCSSでつくる! 1文字ずつ変化するテキストのアニメーション — ICS MEDIA"
+  },
+  "addedAt": "2026-07-07",
+  "js": false,
+  "reducedMotion": true,
+  "browserNotes": "",
+  "usage": "FVのキャッチコピー・セクション見出しに。--index は delay 以外（色相・オフセット）にも流用できる。"
+}

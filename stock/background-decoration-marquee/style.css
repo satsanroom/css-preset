@@ -1,0 +1,27 @@
+/* トラック2本を並べ、gap 込みの距離を流すと継ぎ目がズレない */
+.marquee {
+  --gap: 2.5rem;
+  --duration: 16s;
+  display: flex;
+  gap: var(--gap);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #fff 10%, #fff 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #fff 10%, #fff 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  gap: var(--gap);
+  justify-content: space-around;
+  min-width: 100%;
+  flex-shrink: 0;
+  animation: marquee-scroll var(--duration) linear infinite;
+}
+
+@keyframes marquee-scroll {
+  to { transform: translateX(calc(-100% - var(--gap))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation-play-state: paused; }
+}

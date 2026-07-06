@@ -1,0 +1,20 @@
+{
+  "id": "background-decoration-aurora",
+  "name": "オーロラグラデーション背景",
+  "nameEn": "Aurora Gradient Background",
+  "category": "background-decoration",
+  "tags": ["gradient", "blur", "hue-rotate", "FV背景", "CSSのみ"],
+  "description": "ぼかした光のレイヤーを互いに異なる周期で漂わせ、繰り返しを感じさせない有機的な背景を作る。周期をずらすのが単調さ回避の本質。",
+  "source": {
+    "type": "research",
+    "url": "https://daltonwalsh.com/blog/aurora-css-background-effect/",
+    "title": "Aurora CSS Background Effect — Dalton Walsh"
+  },
+  "addedAt": "2026-07-07",
+  "js": false,
+  "reducedMotion": true,
+  "browserNotes": "filter アニメーションは大面積だとやや重いため、レイヤーサイズを絞って使う。",
+  "usage": "SaaS・コーポレートのヒーロー背景に。光の色をブランドカラー2〜3色に置き換えて使う。",
+  "demoBg": "#0d0f1e",
+  "demoColor": "#ffffff"
+}

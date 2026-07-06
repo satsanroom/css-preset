@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Animation Stock — 11件</title>
+<style>
+  :root {
+    --bg: #f2f3f5;
+    --card: #ffffff;
+    --ink: #1b1c20;
+    --sub: #696e78;
+    --line: #e3e5e9;
+    --accent: #4f46e5;
+    --accent-weak: #eef0fe;
+    --radius: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* ---- ヘッダー ---- */
+  .head h1 { margin: 0; font-size: 26px; letter-spacing: 0.02em; }
+  .head .stats { margin: 6px 0 0; color: var(--sub); font-size: 13px; }
+  .head .stats strong { color: var(--accent); font-weight: 700; }
+
+  /* ---- フィルタ ---- */
+  .filters { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 16px 0 12px; }
+  .search {
+    width: 100%; max-width: 420px;
+    padding: 10px 14px;
+    border: 1px solid var(--line); border-radius: 10px;
+    font-size: 14px; background: var(--card); color: var(--ink);
+  }
+  .search:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tab {
+    padding: 7px 13px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--card); color: var(--sub);
+    font-size: 13px; cursor: pointer;
+  }
+  .tab:hover { border-color: var(--accent); color: var(--accent); }
+  .tab.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tab-count { opacity: 0.7; font-size: 11px; }
+
+  /* ---- カードグリッド ---- */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; margin-top: 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .card.is-hidden { display: none; }
+
+  .demo { position: relative; height: 260px; background: #f6f7f9; border-bottom: 1px solid var(--line); }
+  .demo-frame { width: 100%; height: 100%; border: 0; display: block; }
+  .replay {
+    position: absolute; top: 10px; right: 10px;
+    width: 34px; height: 34px;
+    border: 1px solid var(--line); border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92); color: var(--sub);
+    font-size: 16px; cursor: pointer;
+  }
+  .replay:hover { color: var(--accent); border-color: var(--accent); }
+
+  .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .badges { display: flex; gap: 6px; align-items: center; }
+  .badge {
+    font-size: 11px; font-weight: 700;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--accent-weak); color: var(--accent);
+  }
+  .badge.js { background: #fdf1e2; color: #b3701c; }
+  .title { margin: 0; font-size: 16px; font-weight: 700; }
+  .title small { margin-left: 8px; color: var(--sub); font-weight: 400; font-size: 12px; }
+  .desc { margin: 0; font-size: 13px; color: var(--ink); }
+  .usage { margin: 0; font-size: 12px; color: var(--sub); }
+  .usage::before { content: "使いどころ: "; font-weight: 700; }
+  .notes { margin: 0; font-size: 12px; color: #b3701c; }
+  .notes::before { content: "⚠ "; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 11px; padding: 2px 9px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: none; color: var(--sub); cursor: pointer;
+  }
+  .chip:hover { color: var(--accent); border-color: var(--accent); }
+  .meta-row { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--sub); margin-top: auto; }
+  .meta-row a { color: var(--accent); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meta-row a:hover { text-decoration: underline; }
+
+  /* ---- コード表示 ---- */
+  .code details { border-top: 1px solid var(--line); }
+  .code summary {
+    padding: 10px 18px; cursor: pointer;
+    font-size: 12px; font-weight: 700; color: var(--sub);
+    list-style: none;
+  }
+  .code summary::before { content: "▸ "; }
+  .code details[open] summary::before { content: "▾ "; }
+  .code-inner { padding: 0 18px 16px; display: grid; gap: 10px; }
+  .code-block { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .code-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 5px 10px; background: #f6f7f9; border-bottom: 1px solid var(--line);
+  }
+  .code-label { font-size: 11px; font-weight: 700; color: var(--sub); }
+  .copy-btn {
+    font-size: 11px; padding: 3px 10px;
+    border: 1px solid var(--line); border-radius: 6px;
+    background: var(--card); color: var(--sub); cursor: pointer;
+  }
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .copy-btn.is-copied { color: #15803d; border-color: #15803d; }
+  .copy-btn.is-failed { color: #b91c1c; border-color: #b91c1c; }
+  .code-pre {
+    margin: 0; padding: 12px;
+    max-height: 260px; overflow: auto;
+    background: #23252d; color: #e7e9ee;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px; line-height: 1.55;
+  }
+  .copy-all { justify-self: start; }
+
+  .empty { margin: 48px 0; text-align: center; color: var(--sub); }
+  .empty.is-hidden { display: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <h1>CSS Animation Stock</h1>
+      <p class="stats">全 <strong>11</strong> 件 ・ 最終追加 2026-07-07 ・ デザインチーム用アニメーションストック（<code>node scripts/build.mjs</code> で再生成）</p>
+    </header>
+
+    <div class="filters">
+      <input type="search" id="search" class="search" placeholder="検索（名前・タグ・説明）" aria-label="検索">
+      <div class="tabs" id="tabs">
+      <button type="button" class="tab is-active" data-category="all">すべて <span class="tab-count">11</span></button>
+      <button type="button" class="tab" data-category="hover">ホバー <span class="tab-count">2</span></button>
+      <button type="button" class="tab" data-category="text">テキスト <span class="tab-count">1</span></button>
+      <button type="button" class="tab" data-category="scroll-reveal">スクロール出現 <span class="tab-count">3</span></button>
+      <button type="button" class="tab" data-category="loading">ローディング <span class="tab-count">1</span></button>
+      <button type="button" class="tab" data-category="background-decoration">背景・あしらい <span class="tab-count">2</span></button>
+      <button type="button" class="tab" data-category="transition">トランジション <span class="tab-count">1</span></button>
+      <button type="button" class="tab" data-category="micro-interaction">マイクロインタラクション <span class="tab-count">1</span></button>
+      </div>
+    </div>
+
+    <main class="grid" id="grid"></main>
+    <p class="empty is-hidden" id="empty">条件に一致するアニメーションがありません</p>
+  </div>
+
+<script>
+const STOCK = [{"id":"background-decoration-aurora","name":"オーロラグラデーション背景","nameEn":"Aurora Gradient Background","category":"background-decoration","tags":["gradient","blur","hue-rotate","FV背景","CSSのみ"],"description":"ぼかした光のレイヤーを互いに異なる周期で漂わせ、繰り返しを感じさせない有機的な背景を作る。周期をずらすのが単調さ回避の本質。","usage":"SaaS・コーポレートのヒーロー背景に。光の色をブランドカラー2〜3色に置き換えて使う。","browserNotes":"filter アニメーションは大面積だとやや重いため、レイヤーサイズを絞って使う。","source":{"type":"research","url":"https://daltonwalsh.com/blog/aurora-css-background-effect/","title":"Aurora CSS Background Effect — Dalton Walsh"},"addedAt":"2026-07-07","js":false,"demoDoc":"\u003c!doctype html>\n\u003chtml lang=\"ja\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cstyle>\n  *, *::before, *::after { box-sizing: border-box; margin: 0; }\n  html, body { height: 100%; }\n  body {\n    display: grid;\n    place-items: center;\n    padding: 24px;\n    overflow: hidden;\n    font-family: \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans JP\", sans-serif;\n    background: #0d0f1e;\n    color: #ffffff;\n  }\n\u003c/style>\n\u003cstyle>\n/* ぼかした光を異なる周期で漂わせる。周期の重なりがズレ続けるので繰り返しを知覚させない */\n.aurora {\n  position: relative;\n  overflow: hidden;\n  background: #0d0f1e;\n}\n\n.aurora-veil {\n  position: absolute;\n  inset: -20%;\n  filter: blur(48px);\n}\n\n.aurora-glow {\n  position: absolute;\n  width: 55%;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  opacity: 0.55;\n  animation:\n    aurora-drift 15s ease-in-out infinite alternate,\n    aurora-hue 12s linear infinite alternate;\n}\n\n/* レイヤーごとに周期をずらす */\n.aurora-glow:nth-child(1) { top: -10%; left: -10%; background: #4f46e5; }\n.aurora-glow:nth-child(2) { top: 25%; right: -15%; background: #0ea5e9; animation-duration: 19s, 16s; }\n.aurora-glow:nth-child(3) { bottom: -20%; left: 10%; background: #d946ef; animation-duration: 25s, 21s; }\n\n@keyframes aurora-drift {\n  to { transform: translate3d(22%, 16%, 0) scale(1.25); }\n}\n\n@keyframes aurora-hue {\n  to { filter: hue-rotate(55deg); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .aurora-glow { animation: none; }\n}\n\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .aurora-demo { width: 100%; height: 100%; display: grid; place-items: center; }\n  .aurora-title { position: relative; color: #fff; font-weight: 700; font-size: 20px; letter-spacing: 0.14em; }\n\u003c/style>\n\u003cdiv class=\"aurora aurora-demo\">\n  \u003cdiv class=\"aurora-veil\">\n    \u003cspan class=\"aurora-glow\">\u003c/span>\n    \u003cspan class=\"aurora-glow\">\u003c/span>\n    \u003cspan class=\"aurora-glow\">\u003c/span>\n  \u003c/div>\n  \u003cp class=\"aurora-title\">AURORA\u003c/p>\n\u003c/div>\n\n\n\u003c/body>\n\u003c/html>","code":{"html":"\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .aurora-demo { width: 100%; height: 100%; display: grid; place-items: center; }\n  .aurora-title { position: relative; color: #fff; font-weight: 700; font-size: 20px; letter-spacing: 0.14em; }\n\u003c/style>\n\u003cdiv class=\"aurora aurora-demo\">\n  \u003cdiv class=\"aurora-veil\">\n    \u003cspan class=\"aurora-glow\">\u003c/span>\n    \u003cspan class=\"aurora-glow\">\u003c/span>\n    \u003cspan class=\"aurora-glow\">\u003c/span>\n  \u003c/div>\n  \u003cp class=\"aurora-title\">AURORA\u003c/p>\n\u003c/div>","css":"/* ぼかした光を異なる周期で漂わせる。周期の重なりがズレ続けるので繰り返しを知覚させない */\n.aurora {\n  position: relative;\n  overflow: hidden;\n  background: #0d0f1e;\n}\n\n.aurora-veil {\n  position: absolute;\n  inset: -20%;\n  filter: blur(48px);\n}\n\n.aurora-glow {\n  position: absolute;\n  width: 55%;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  opacity: 0.55;\n  animation:\n    aurora-drift 15s ease-in-out infinite alternate,\n    aurora-hue 12s linear infinite alternate;\n}\n\n/* レイヤーごとに周期をずらす */\n.aurora-glow:nth-child(1) { top: -10%; left: -10%; background: #4f46e5; }\n.aurora-glow:nth-child(2) { top: 25%; right: -15%; background: #0ea5e9; animation-duration: 19s, 16s; }\n.aurora-glow:nth-child(3) { bottom: -20%; left: 10%; background: #d946ef; animation-duration: 25s, 21s; }\n\n@keyframes aurora-drift {\n  to { transform: translate3d(22%, 16%, 0) scale(1.25); }\n}\n\n@keyframes aurora-hue {\n  to { filter: hue-rotate(55deg); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .aurora-glow { animation: none; }\n}","js":""}},{"id":"background-decoration-marquee","name":"無限マーキー（ロゴ・キーワード帯）","nameEn":"Infinite Marquee","category":"background-decoration","tags":["marquee","keyframes","mask-image","CSSのみ"],"description":"トラックを2つ複製し、flex の gap 込みの距離を translateX で流し続ける継ぎ目のない無限ループ。両端は mask-image のグラデーションでフェードさせる。","usage":"クライアントロゴ帯・実績キーワード帯・セクション間のあしらいに。--duration で速度、--gap で間隔を調整。","browserNotes":"","source":{"type":"research","url":"https://ryanmulligan.dev/blog/css-marquee/","title":"The Infinite Marquee — Ryan Mulligan"},"addedAt":"2026-07-07","js":false,"demoDoc":"\u003c!doctype html>\n\u003chtml lang=\"ja\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cstyle>\n  *, *::before, *::after { box-sizing: border-box; margin: 0; }\n  html, body { height: 100%; }\n  body {\n    display: grid;\n    place-items: center;\n    padding: 24px;\n    overflow: hidden;\n    font-family: \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans JP\", sans-serif;\n    background: #f6f7f9;\n    color: #1b1c20;\n  }\n\u003c/style>\n\u003cstyle>\n/* トラック2本を並べ、gap 込みの距離を流すと継ぎ目がズレない */\n.marquee {\n  --gap: 2.5rem;\n  --duration: 16s;\n  display: flex;\n  gap: var(--gap);\n  overflow: hidden;\n  -webkit-mask-image: linear-gradient(to right, transparent, #fff 10%, #fff 90%, transparent);\n  mask-image: linear-gradient(to right, transparent, #fff 10%, #fff 90%, transparent);\n}\n\n.marquee-track {\n  display: flex;\n  gap: var(--gap);\n  justify-content: space-around;\n  min-width: 100%;\n  flex-shrink: 0;\n  animation: marquee-scroll var(--duration) linear infinite;\n}\n\n@keyframes marquee-scroll {\n  to { transform: translateX(calc(-100% - var(--gap))); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .marquee-track { animation-play-state: paused; }\n}\n\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .marquee { width: 100%; font-weight: 700; font-size: 18px; letter-spacing: 0.1em; color: #7c828d; }\n  .marquee-track span { white-space: nowrap; }\n\u003c/style>\n\u003cdiv class=\"marquee\">\n  \u003cdiv class=\"marquee-track\">\n    \u003cspan>BRANDING\u003c/span>\u003cspan>DESIGN\u003c/span>\u003cspan>DEVELOP\u003c/span>\u003cspan>MARKETING\u003c/span>\n  \u003c/div>\n  \u003cdiv class=\"marquee-track\" aria-hidden=\"true\">\n    \u003cspan>BRANDING\u003c/span>\u003cspan>DESIGN\u003c/span>\u003cspan>DEVELOP\u003c/span>\u003cspan>MARKETING\u003c/span>\n  \u003c/div>\n\u003c/div>\n\n\n\u003c/body>\n\u003c/html>","code":{"html":"\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .marquee { width: 100%; font-weight: 700; font-size: 18px; letter-spacing: 0.1em; color: #7c828d; }\n  .marquee-track span { white-space: nowrap; }\n\u003c/style>\n\u003cdiv class=\"marquee\">\n  \u003cdiv class=\"marquee-track\">\n    \u003cspan>BRANDING\u003c/span>\u003cspan>DESIGN\u003c/span>\u003cspan>DEVELOP\u003c/span>\u003cspan>MARKETING\u003c/span>\n  \u003c/div>\n  \u003cdiv class=\"marquee-track\" aria-hidden=\"true\">\n    \u003cspan>BRANDING\u003c/span>\u003cspan>DESIGN\u003c/span>\u003cspan>DEVELOP\u003c/span>\u003cspan>MARKETING\u003c/span>\n  \u003c/div>\n\u003c/div>","css":"/* トラック2本を並べ、gap 込みの距離を流すと継ぎ目がズレない */\n.marquee {\n  --gap: 2.5rem;\n  --duration: 16s;\n  display: flex;\n  gap: var(--gap);\n  overflow: hidden;\n  -webkit-mask-image: linear-gradient(to right, transparent, #fff 10%, #fff 90%, transparent);\n  mask-image: linear-gradient(to right, transparent, #fff 10%, #fff 90%, transparent);\n}\n\n.marquee-track {\n  display: flex;\n  gap: var(--gap);\n  justify-content: space-around;\n  min-width: 100%;\n  flex-shrink: 0;\n  animation: marquee-scroll var(--duration) linear infinite;\n}\n\n@keyframes marquee-scroll {\n  to { transform: translateX(calc(-100% - var(--gap))); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .marquee-track { animation-play-state: paused; }\n}","js":""}},{"id":"hover-3d-push-button","name":"3Dプッシュボタン","nameEn":"Magical 3D Push Button","category":"hover","tags":["button","3層構造","非対称transition","CTA向け"],"description":"影・縁・前面の3層構造で、前面だけが動いて押し込みの立体感を作る。hover は速くバネ感を持って反応し、離脱はゆっくり戻る非対称 transition が核心。","usage":"LPのCTAボタンに。hsl の色相を変えるだけでブランドカラーに合わせられる。ホバー/クリックで動作確認。","browserNotes":"","source":{"type":"research","url":"https://www.joshwcomeau.com/animation/3d-button/","title":"Building a Magical 3D Button with HTML and CSS — Josh W. Comeau"},"addedAt":"2026-07-07","js":false,"demoDoc":"\u003c!doctype html>\n\u003chtml lang=\"ja\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cstyle>\n  *, *::before, *::after { box-sizing: border-box; margin: 0; }\n  html, body { height: 100%; }\n  body {\n    display: grid;\n    place-items: center;\n    padding: 24px;\n    overflow: hidden;\n    font-family: \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans JP\", sans-serif;\n    background: #f6f7f9;\n    color: #1b1c20;\n  }\n\u003c/style>\n\u003cstyle>\n/* 影・縁・前面の3層構造。前面だけを動かして立体感を作る */\n.push-btn {\n  position: relative;\n  border: none;\n  background: transparent;\n  padding: 0;\n  cursor: pointer;\n  outline-offset: 4px;\n  font: inherit;\n}\n\n.push-btn-shadow {\n  position: absolute;\n  inset: 0;\n  border-radius: 12px;\n  background: hsl(0deg 0% 0% / 0.25);\n  transform: translateY(2px);\n  filter: blur(4px);\n  transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);\n}\n\n.push-btn-edge {\n  position: absolute;\n  inset: 0;\n  border-radius: 12px;\n  background: linear-gradient(\n    to left,\n    hsl(248deg 60% 28%) 0%,\n    hsl(248deg 60% 44%) 8%,\n    hsl(248deg 60% 44%) 92%,\n    hsl(248deg 60% 28%) 100%\n  );\n}\n\n.push-btn-front {\n  display: block;\n  position: relative;\n  padding: 12px 32px;\n  border-radius: 12px;\n  color: #fff;\n  font-weight: 700;\n  background: hsl(248deg 70% 58%);\n  transform: translateY(-4px);\n  transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);\n}\n\n/* hover は 250ms＋オーバーシュートで速く反応し、離脱は 600ms でゆっくり戻る */\n.push-btn:hover .push-btn-front {\n  transform: translateY(-6px);\n  transition: transform 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);\n}\n.push-btn:hover .push-btn-shadow {\n  transform: translateY(4px);\n  transition: transform 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);\n}\n\n/* 押下は約2フレームで即応させる */\n.push-btn:active .push-btn-front {\n  transform: translateY(-2px);\n  transition: transform 34ms;\n}\n.push-btn:active .push-btn-shadow {\n  transform: translateY(1px);\n  transition: transform 34ms;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .push-btn-front,\n  .push-btn-shadow {\n    transition: none;\n  }\n}\n\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cbutton class=\"push-btn\">\n  \u003cspan class=\"push-btn-shadow\">\u003c/span>\n  \u003cspan class=\"push-btn-edge\">\u003c/span>\n  \u003cspan class=\"push-btn-front\">お問い合わせはこちら\u003c/span>\n\u003c/button>\n\n\n\u003c/body>\n\u003c/html>","code":{"html":"\u003cbutton class=\"push-btn\">\n  \u003cspan class=\"push-btn-shadow\">\u003c/span>\n  \u003cspan class=\"push-btn-edge\">\u003c/span>\n  \u003cspan class=\"push-btn-front\">お問い合わせはこちら\u003c/span>\n\u003c/button>","css":"/* 影・縁・前面の3層構造。前面だけを動かして立体感を作る */\n.push-btn {\n  position: relative;\n  border: none;\n  background: transparent;\n  padding: 0;\n  cursor: pointer;\n  outline-offset: 4px;\n  font: inherit;\n}\n\n.push-btn-shadow {\n  position: absolute;\n  inset: 0;\n  border-radius: 12px;\n  background: hsl(0deg 0% 0% / 0.25);\n  transform: translateY(2px);\n  filter: blur(4px);\n  transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);\n}\n\n.push-btn-edge {\n  position: absolute;\n  inset: 0;\n  border-radius: 12px;\n  background: linear-gradient(\n    to left,\n    hsl(248deg 60% 28%) 0%,\n    hsl(248deg 60% 44%) 8%,\n    hsl(248deg 60% 44%) 92%,\n    hsl(248deg 60% 28%) 100%\n  );\n}\n\n.push-btn-front {\n  display: block;\n  position: relative;\n  padding: 12px 32px;\n  border-radius: 12px;\n  color: #fff;\n  font-weight: 700;\n  background: hsl(248deg 70% 58%);\n  transform: translateY(-4px);\n  transition: transform 600ms cubic-bezier(0.3, 0.7, 0.4, 1);\n}\n\n/* hover は 250ms＋オーバーシュートで速く反応し、離脱は 600ms でゆっくり戻る */\n.push-btn:hover .push-btn-front {\n  transform: translateY(-6px);\n  transition: transform 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);\n}\n.push-btn:hover .push-btn-shadow {\n  transform: translateY(4px);\n  transition: transform 250ms cubic-bezier(0.3, 0.7, 0.4, 1.5);\n}\n\n/* 押下は約2フレームで即応させる */\n.push-btn:active .push-btn-front {\n  transform: translateY(-2px);\n  transition: transform 34ms;\n}\n.push-btn:active .push-btn-shadow {\n  transform: translateY(1px);\n  transition: transform 34ms;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .push-btn-front,\n  .push-btn-shadow {\n    transition: none;\n  }\n}","js":""}},{"id":"hover-underline-flow","name":"下線が左から流れるリンクホバー","nameEn":"Flowing Underline Link Hover","category":"hover","tags":["link","background-size","複数行対応","LP定番"],"description":"background-image で描いた下線を background-size と position の切替で動かす。線が左から入り、離脱時は右へ抜ける非対称の動き。複数行のテキストリンクにもそのまま効く。","usage":"ナビゲーション・本文中のテキストリンクに。border-bottom と違い複数行でも破綻しない。ホバーで動作確認。","browserNotes":"","source":{"type":"research","url":"https://ics.media/entry/240801/","title":"HTMLとCSSでつくる！ リンクテキストのホバー時アニメーション11選 — ICS MEDIA"},"addedAt":"2026-07-07","js":false,"demoDoc":"\u003c!doctype html>\n\u003chtml lang=\"ja\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cstyle>\n  *, *::before, *::after { box-sizing: border-box; margin: 0; }\n  html, body { height: 100%; }\n  body {\n    display: grid;\n    place-items: center;\n    padding: 24px;\n    overflow: hidden;\n    font-family: \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans JP\", sans-serif;\n    background: #f6f7f9;\n    color: #1b1c20;\n  }\n\u003c/style>\n\u003cstyle>\n/* background-position の left/right 切替で「左から入り、右へ抜ける」動きを作る */\n.link-underline {\n  color: inherit;\n  text-decoration: none;\n  background-image: linear-gradient(currentColor, currentColor);\n  background-repeat: no-repeat;\n  background-size: 0 1px;\n  background-position: bottom right;\n  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.link-underline:hover {\n  background-size: 100% 1px;\n  background-position: bottom left;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .link-underline { transition: none; }\n}\n\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .underline-demo { display: grid; gap: 20px; text-align: center; font-size: 18px; font-weight: 700; }\n\u003c/style>\n\u003cnav class=\"underline-demo\">\n  \u003ca class=\"link-underline\" href=\"#\">サービス案内を見る\u003c/a>\n  \u003ca class=\"link-underline\" href=\"#\">導入事例はこちら\u003c/a>\n\u003c/nav>\n\n\n\u003c/body>\n\u003c/html>","code":{"html":"\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .underline-demo { display: grid; gap: 20px; text-align: center; font-size: 18px; font-weight: 700; }\n\u003c/style>\n\u003cnav class=\"underline-demo\">\n  \u003ca class=\"link-underline\" href=\"#\">サービス案内を見る\u003c/a>\n  \u003ca class=\"link-underline\" href=\"#\">導入事例はこちら\u003c/a>\n\u003c/nav>","css":"/* background-position の left/right 切替で「左から入り、右へ抜ける」動きを作る */\n.link-underline {\n  color: inherit;\n  text-decoration: none;\n  background-image: linear-gradient(currentColor, currentColor);\n  background-repeat: no-repeat;\n  background-size: 0 1px;\n  background-position: bottom right;\n  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.link-underline:hover {\n  background-size: 100% 1px;\n  background-position: bottom left;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .link-underline { transition: none; }\n}","js":""}},{"id":"loading-spinner-steps","name":"単一要素スピナー（8段階回転）","nameEn":"Single Element Steps Spinner","category":"loading","tags":["spinner","steps","conic-gradient","追加DOM不要"],"description":"div 1個で iOS 風の8本バースピナーを作る。conic-gradient のマスクで末尾に向かって薄くし、steps(8) でカチカチとした計器らしい回転にする。","usage":"フォーム送信中・コンテンツ読み込み中の表示に。色は currentColor で親から継承、サイズは width だけで調整できる。","browserNotes":"","source":{"type":"research","url":"https://css-tricks.com/single-element-loaders-the-spinner/","title":"Single Element Loaders: The Spinner — CSS-Tricks（Temani Afif）"},"addedAt":"2026-07-07","js":false,"demoDoc":"\u003c!doctype html>\n\u003chtml lang=\"ja\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cstyle>\n  *, *::before, *::after { box-sizing: border-box; margin: 0; }\n  html, body { height: 100%; }\n  body {\n    display: grid;\n    place-items: center;\n    padding: 24px;\n    overflow: hidden;\n    font-family: \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans JP\", sans-serif;\n    background: #f6f7f9;\n    color: #1b1c20;\n  }\n\u003c/style>\n\u003cstyle>\n/* 本体と ::before の十字バーを45度ずらして8本にし、conic マスクで減衰させる */\n.spinner {\n  width: 48px;\n  aspect-ratio: 1;\n  display: grid;\n  -webkit-mask: conic-gradient(from 22deg, #0003, #000);\n  mask: conic-gradient(from 22deg, #0003, #000);\n  animation: spinner-rotate 1s steps(8) infinite;\n}\n\n.spinner,\n.spinner::before {\n  --bar: linear-gradient(currentColor 0 0) 50%;\n  background:\n    var(--bar) / 34% 8% space no-repeat,\n    var(--bar) / 8% 34% no-repeat space;\n}\n\n.spinner::before {\n  content: \"\";\n  transform: rotate(45deg);\n}\n\n/* steps(8) にすることで滑らかではなく計器らしいカチカチした回転になる */\n@keyframes spinner-rotate {\n  to { transform: rotate(1turn); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  /* ローダーは動きに意味があるため、止めずに大きく減速する */\n  .spinner { animation-duration: 3s; }\n}\n\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .spinner-demo { display: grid; gap: 16px; justify-items: center; color: #4f46e5; }\n  .spinner-label { font-size: 13px; color: #8a8f99; }\n\u003c/style>\n\u003cdiv class=\"spinner-demo\">\n  \u003cdiv class=\"spinner\" role=\"status\" aria-label=\"読み込み中\">\u003c/div>\n  \u003cp class=\"spinner-label\">読み込み中…\u003c/p>\n\u003c/div>\n\n\n\u003c/body>\n\u003c/html>","code":{"html":"\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .spinner-demo { display: grid; gap: 16px; justify-items: center; color: #4f46e5; }\n  .spinner-label { font-size: 13px; color: #8a8f99; }\n\u003c/style>\n\u003cdiv class=\"spinner-demo\">\n  \u003cdiv class=\"spinner\" role=\"status\" aria-label=\"読み込み中\">\u003c/div>\n  \u003cp class=\"spinner-label\">読み込み中…\u003c/p>\n\u003c/div>","css":"/* 本体と ::before の十字バーを45度ずらして8本にし、conic マスクで減衰させる */\n.spinner {\n  width: 48px;\n  aspect-ratio: 1;\n  display: grid;\n  -webkit-mask: conic-gradient(from 22deg, #0003, #000);\n  mask: conic-gradient(from 22deg, #0003, #000);\n  animation: spinner-rotate 1s steps(8) infinite;\n}\n\n.spinner,\n.spinner::before {\n  --bar: linear-gradient(currentColor 0 0) 50%;\n  background:\n    var(--bar) / 34% 8% space no-repeat,\n    var(--bar) / 8% 34% no-repeat space;\n}\n\n.spinner::before {\n  content: \"\";\n  transform: rotate(45deg);\n}\n\n/* steps(8) にすることで滑らかではなく計器らしいカチカチした回転になる */\n@keyframes spinner-rotate {\n  to { transform: rotate(1turn); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  /* ローダーは動きに意味があるため、止めずに大きく減速する */\n  .spinner { animation-duration: 3s; }\n}","js":""}},{"id":"micro-interaction-hamburger-morph","name":"ハンバーガー→✕ 変形ボタン","nameEn":"Hamburger to X Morph","category":"micro-interaction","tags":["menu","morph","classトグル","SPナビ"],"description":"3本線を最初から中央基準で配置しておき、クラストグルで上下の線を rotate、中央線を opacity で消して ✕ に変形する。中央基準の座標設計が崩れない morph の核心。","usage":"SPメニューの開閉ボタンに。クリックで開閉をトグル（デモもクリックで動作確認）。","browserNotes":"","source":{"type":"research","url":"https://ics.media/entry/15130/","title":"CSSアニメーションで実現！ コピペで使えるマイクロインタラクション — ICS MEDIA"},"addedAt":"2026-07-07","js":true,"demoDoc":"\u003c!doctype html>\n\u003chtml lang=\"ja\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cstyle>\n  *, *::before, *::after { box-sizing: border-box; margin: 0; }\n  html, body { height: 100%; }\n  body {\n    display: grid;\n    place-items: center;\n    padding: 24px;\n    overflow: hidden;\n    font-family: \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans JP\", sans-serif;\n    background: #f6f7f9;\n    color: #1b1c20;\n  }\n\u003c/style>\n\u003cstyle>\n/* 3本線を最初から中央基準で配置しておくと、回転しても崩れない */\n.menu-btn {\n  position: relative;\n  width: 48px;\n  height: 48px;\n  border: none;\n  border-radius: 10px;\n  background: #1b1c20;\n  cursor: pointer;\n}\n\n.menu-btn span {\n  position: absolute;\n  left: 12px;\n  top: 50%;\n  width: 24px;\n  height: 2px;\n  margin-top: -1px;\n  background: #fff;\n  transition:\n    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),\n    opacity 0.2s ease-out;\n}\n\n.menu-btn span:nth-child(1) { transform: translateY(-8px); }\n.menu-btn span:nth-child(3) { transform: translateY(8px); }\n\n.menu-btn.is-open span:nth-child(1) { transform: rotate(45deg); }\n.menu-btn.is-open span:nth-child(2) { opacity: 0; }\n.menu-btn.is-open span:nth-child(3) { transform: rotate(-45deg); }\n\n@media (prefers-reduced-motion: reduce) {\n  .menu-btn span { transition: none; }\n}\n\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .menu-demo { display: grid; gap: 12px; justify-items: center; }\n  .menu-hint { font-size: 12px; color: #8a8f99; }\n\u003c/style>\n\u003cdiv class=\"menu-demo\">\n  \u003cbutton class=\"menu-btn\" type=\"button\" aria-label=\"メニューを開く\" aria-expanded=\"false\">\n    \u003cspan>\u003c/span>\n    \u003cspan>\u003c/span>\n    \u003cspan>\u003c/span>\n  \u003c/button>\n  \u003cp class=\"menu-hint\">クリックで開閉\u003c/p>\n\u003c/div>\n\n\u003cscript>\n// クリックで開閉をトグルし、aria-expanded も同期する\nconst menuBtn = document.querySelector('.menu-btn');\n\nmenuBtn.addEventListener('click', () => {\n  const isOpen = menuBtn.classList.toggle('is-open');\n  menuBtn.setAttribute('aria-expanded', String(isOpen));\n  menuBtn.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');\n});\n\n\u003c/script>\n\u003c/body>\n\u003c/html>","code":{"html":"\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .menu-demo { display: grid; gap: 12px; justify-items: center; }\n  .menu-hint { font-size: 12px; color: #8a8f99; }\n\u003c/style>\n\u003cdiv class=\"menu-demo\">\n  \u003cbutton class=\"menu-btn\" type=\"button\" aria-label=\"メニューを開く\" aria-expanded=\"false\">\n    \u003cspan>\u003c/span>\n    \u003cspan>\u003c/span>\n    \u003cspan>\u003c/span>\n  \u003c/button>\n  \u003cp class=\"menu-hint\">クリックで開閉\u003c/p>\n\u003c/div>","css":"/* 3本線を最初から中央基準で配置しておくと、回転しても崩れない */\n.menu-btn {\n  position: relative;\n  width: 48px;\n  height: 48px;\n  border: none;\n  border-radius: 10px;\n  background: #1b1c20;\n  cursor: pointer;\n}\n\n.menu-btn span {\n  position: absolute;\n  left: 12px;\n  top: 50%;\n  width: 24px;\n  height: 2px;\n  margin-top: -1px;\n  background: #fff;\n  transition:\n    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),\n    opacity 0.2s ease-out;\n}\n\n.menu-btn span:nth-child(1) { transform: translateY(-8px); }\n.menu-btn span:nth-child(3) { transform: translateY(8px); }\n\n.menu-btn.is-open span:nth-child(1) { transform: rotate(45deg); }\n.menu-btn.is-open span:nth-child(2) { opacity: 0; }\n.menu-btn.is-open span:nth-child(3) { transform: rotate(-45deg); }\n\n@media (prefers-reduced-motion: reduce) {\n  .menu-btn span { transition: none; }\n}","js":"// クリックで開閉をトグルし、aria-expanded も同期する\nconst menuBtn = document.querySelector('.menu-btn');\n\nmenuBtn.addEventListener('click', () => {\n  const isOpen = menuBtn.classList.toggle('is-open');\n  menuBtn.setAttribute('aria-expanded', String(isOpen));\n  menuBtn.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');\n});"}},{"id":"scroll-reveal-blur","name":"ブラーリビール（ぽわっと出現）","nameEn":"Blur Reveal","category":"scroll-reveal","tags":["blur","filter","IntersectionObserver","高級感"],"description":"opacity + blur + わずかな scale で「ぽわっと」焦点が合うように出現する。移動を伴わないため落ち着いた高級感が出る。","usage":"写真主体のLP・美容/ブランド系サイトの画像やキャッチコピーの出現に。フェードアップと使い分ける。","browserNotes":"blur は大面積に多用すると描画コストが上がるため、出現時のみに限定する。","source":{"type":"research","url":"https://ics.media/entry/250221/","title":"CSSひとつで印象が変わる！ スクロールでふわっと出るアニメーション — ICS MEDIA"},"addedAt":"2026-07-07","js":true,"demoDoc":"\u003c!doctype html>\n\u003chtml lang=\"ja\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cstyle>\n  *, *::before, *::after { box-sizing: border-box; margin: 0; }\n  html, body { height: 100%; }\n  body {\n    display: grid;\n    place-items: center;\n    padding: 24px;\n    overflow: hidden;\n    font-family: \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans JP\", sans-serif;\n    background: #f6f7f9;\n    color: #1b1c20;\n  }\n\u003c/style>\n\u003cstyle>\n/* 移動なし。blur とわずかな scale で「焦点が合う」ように出現させる */\n.blur-reveal {\n  opacity: 0;\n  filter: blur(12px);\n  transform: scale(1.04);\n  transition:\n    opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1),\n    filter 0.9s cubic-bezier(0.25, 1, 0.5, 1),\n    transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);\n}\n\n.blur-reveal.is-visible {\n  opacity: 1;\n  filter: blur(0);\n  transform: none;\n}\n\n/* 兄弟要素に時間差をつける場合は transition-delay を足す */\n.blur-reveal:nth-child(2) { transition-delay: 0.15s; }\n\n@media (prefers-reduced-motion: reduce) {\n  .blur-reveal {\n    transition: none;\n    opacity: 1;\n    filter: none;\n    transform: none;\n  }\n}\n\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .blur-demo { display: grid; gap: 14px; justify-items: center; }\n  .blur-photo { width: 200px; height: 120px; border-radius: 12px; background: linear-gradient(135deg, #f0abfc, #818cf8 60%, #38bdf8); }\n  .blur-caption { font-size: 16px; font-weight: 700; letter-spacing: 0.08em; }\n\u003c/style>\n\u003cdiv class=\"blur-demo\">\n  \u003cdiv class=\"blur-reveal blur-photo\">\u003c/div>\n  \u003cp class=\"blur-reveal blur-caption\">上質さを、そのままに。\u003c/p>\n\u003c/div>\n\n\u003cscript>\n// 要素がビューポートに20%入ったら .is-visible を付与（1回だけ）\nconst observer = new IntersectionObserver((entries) => {\n  for (const entry of entries) {\n    if (entry.isIntersecting) {\n      entry.target.classList.add('is-visible');\n      observer.unobserve(entry.target);\n    }\n  }\n}, { threshold: 0.2 });\n\ndocument.querySelectorAll('.blur-reveal').forEach((el) => observer.observe(el));\n\n\u003c/script>\n\u003c/body>\n\u003c/html>","code":{"html":"\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .blur-demo { display: grid; gap: 14px; justify-items: center; }\n  .blur-photo { width: 200px; height: 120px; border-radius: 12px; background: linear-gradient(135deg, #f0abfc, #818cf8 60%, #38bdf8); }\n  .blur-caption { font-size: 16px; font-weight: 700; letter-spacing: 0.08em; }\n\u003c/style>\n\u003cdiv class=\"blur-demo\">\n  \u003cdiv class=\"blur-reveal blur-photo\">\u003c/div>\n  \u003cp class=\"blur-reveal blur-caption\">上質さを、そのままに。\u003c/p>\n\u003c/div>","css":"/* 移動なし。blur とわずかな scale で「焦点が合う」ように出現させる */\n.blur-reveal {\n  opacity: 0;\n  filter: blur(12px);\n  transform: scale(1.04);\n  transition:\n    opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1),\n    filter 0.9s cubic-bezier(0.25, 1, 0.5, 1),\n    transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);\n}\n\n.blur-reveal.is-visible {\n  opacity: 1;\n  filter: blur(0);\n  transform: none;\n}\n\n/* 兄弟要素に時間差をつける場合は transition-delay を足す */\n.blur-reveal:nth-child(2) { transition-delay: 0.15s; }\n\n@media (prefers-reduced-motion: reduce) {\n  .blur-reveal {\n    transition: none;\n    opacity: 1;\n    filter: none;\n    transform: none;\n  }\n}","js":"// 要素がビューポートに20%入ったら .is-visible を付与（1回だけ）\nconst observer = new IntersectionObserver((entries) => {\n  for (const entry of entries) {\n    if (entry.isIntersecting) {\n      entry.target.classList.add('is-visible');\n      observer.unobserve(entry.target);\n    }\n  }\n}, { threshold: 0.2 });\n\ndocument.querySelectorAll('.blur-reveal').forEach((el) => observer.observe(el));"}},{"id":"scroll-reveal-clip-image","name":"クリップパス画像リビール","nameEn":"Clip-Path Image Reveal","category":"scroll-reveal","tags":["clip-path","画像向け","IntersectionObserver","scale併用"],"description":"clip-path: inset() で画像が上から下へめくれるように出現する。内側の画像に scale(1.08)→1 を併用して奥行きを出す。","usage":"LPの実績写真・イメージ写真の出現に。inset() の動かす辺を変えるとリビール方向を制御できる。","browserNotes":"","source":{"type":"research","url":"https://ishadeed.com/article/clip-path/","title":"Understanding Clip Path in CSS — Ahmad Shadeed"},"addedAt":"2026-07-07","js":true,"demoDoc":"\u003c!doctype html>\n\u003chtml lang=\"ja\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cstyle>\n  *, *::before, *::after { box-sizing: border-box; margin: 0; }\n  html, body { height: 100%; }\n  body {\n    display: grid;\n    place-items: center;\n    padding: 24px;\n    overflow: hidden;\n    font-family: \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans JP\", sans-serif;\n    background: #f6f7f9;\n    color: #1b1c20;\n  }\n\u003c/style>\n\u003cstyle>\n/* clip-path が上から下へ開き、内側は軽い scale で奥行きを出す */\n.clip-reveal {\n  clip-path: inset(0 0 100% 0);\n  transition: clip-path 1.1s cubic-bezier(0.77, 0, 0.18, 1);\n}\n\n.clip-reveal > * {\n  transform: scale(1.08);\n  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.clip-reveal.is-visible {\n  clip-path: inset(0);\n}\n\n.clip-reveal.is-visible > * {\n  transform: none;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .clip-reveal,\n  .clip-reveal > * {\n    transition: none;\n    clip-path: none;\n    transform: none;\n  }\n}\n\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .clip-photo { width: 240px; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; }\n  .clip-photo-img { width: 100%; height: 100%; background: linear-gradient(135deg, #6366f1, #06b6d4 55%, #a5f3fc); }\n\u003c/style>\n\u003cfigure class=\"clip-reveal clip-photo\">\n  \u003cdiv class=\"clip-photo-img\">\u003c/div>\n\u003c/figure>\n\n\u003cscript>\n// 要素がビューポートに20%入ったら .is-visible を付与（1回だけ）\nconst observer = new IntersectionObserver((entries) => {\n  for (const entry of entries) {\n    if (entry.isIntersecting) {\n      entry.target.classList.add('is-visible');\n      observer.unobserve(entry.target);\n    }\n  }\n}, { threshold: 0.2 });\n\ndocument.querySelectorAll('.clip-reveal').forEach((el) => observer.observe(el));\n\n\u003c/script>\n\u003c/body>\n\u003c/html>","code":{"html":"\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .clip-photo { width: 240px; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; }\n  .clip-photo-img { width: 100%; height: 100%; background: linear-gradient(135deg, #6366f1, #06b6d4 55%, #a5f3fc); }\n\u003c/style>\n\u003cfigure class=\"clip-reveal clip-photo\">\n  \u003cdiv class=\"clip-photo-img\">\u003c/div>\n\u003c/figure>","css":"/* clip-path が上から下へ開き、内側は軽い scale で奥行きを出す */\n.clip-reveal {\n  clip-path: inset(0 0 100% 0);\n  transition: clip-path 1.1s cubic-bezier(0.77, 0, 0.18, 1);\n}\n\n.clip-reveal > * {\n  transform: scale(1.08);\n  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.clip-reveal.is-visible {\n  clip-path: inset(0);\n}\n\n.clip-reveal.is-visible > * {\n  transform: none;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .clip-reveal,\n  .clip-reveal > * {\n    transition: none;\n    clip-path: none;\n    transform: none;\n  }\n}","js":"// 要素がビューポートに20%入ったら .is-visible を付与（1回だけ）\nconst observer = new IntersectionObserver((entries) => {\n  for (const entry of entries) {\n    if (entry.isIntersecting) {\n      entry.target.classList.add('is-visible');\n      observer.unobserve(entry.target);\n    }\n  }\n}, { threshold: 0.2 });\n\ndocument.querySelectorAll('.clip-reveal').forEach((el) => observer.observe(el));"}},{"id":"text-stagger-letters","name":"1文字ずつ出現するテキスト","nameEn":"Per-letter Staggered Text","category":"text","tags":["stagger","カスタムプロパティ","見出し向け","FV演出"],"description":"各文字に --index を渡し、animation-delay: calc(var(--index) * 0.05s) で波及させるスタガーの定石。本文は aria-label で読ませ、装飾スパンは aria-hidden にする。","usage":"FVのキャッチコピー・セクション見出しに。--index は delay 以外（色相・オフセット）にも流用できる。","browserNotes":"","source":{"type":"research","url":"https://ics.media/entry/250131/","title":"HTMLとCSSでつくる! 1文字ずつ変化するテキストのアニメーション — ICS MEDIA"},"addedAt":"2026-07-07","js":false,"demoDoc":"\u003c!doctype html>\n\u003chtml lang=\"ja\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cstyle>\n  *, *::before, *::after { box-sizing: border-box; margin: 0; }\n  html, body { height: 100%; }\n  body {\n    display: grid;\n    place-items: center;\n    padding: 24px;\n    overflow: hidden;\n    font-family: \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans JP\", sans-serif;\n    background: #f6f7f9;\n    color: #1b1c20;\n  }\n\u003c/style>\n\u003cstyle>\n/* --index × calc() でスタガー（時間差）を作る定石パターン */\n.stagger-text {\n  display: inline-flex;\n}\n\n.stagger-text .letter {\n  display: inline-block;\n  opacity: 0;\n  transform: translateY(0.6em) rotate(6deg);\n  animation: letter-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;\n  animation-delay: calc(var(--index) * 0.05s);\n}\n\n@keyframes letter-in {\n  to {\n    opacity: 1;\n    transform: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .stagger-text .letter {\n    animation: none;\n    opacity: 1;\n    transform: none;\n  }\n}\n\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .stagger-demo { font-size: 28px; font-weight: 700; letter-spacing: 0.06em; }\n\u003c/style>\n\u003cp class=\"stagger-demo stagger-text\" aria-label=\"デザインの力を。\">\n  \u003cspan class=\"letter\" style=\"--index: 0\" aria-hidden=\"true\">デ\u003c/span>\n  \u003cspan class=\"letter\" style=\"--index: 1\" aria-hidden=\"true\">ザ\u003c/span>\n  \u003cspan class=\"letter\" style=\"--index: 2\" aria-hidden=\"true\">イ\u003c/span>\n  \u003cspan class=\"letter\" style=\"--index: 3\" aria-hidden=\"true\">ン\u003c/span>\n  \u003cspan class=\"letter\" style=\"--index: 4\" aria-hidden=\"true\">の\u003c/span>\n  \u003cspan class=\"letter\" style=\"--index: 5\" aria-hidden=\"true\">力\u003c/span>\n  \u003cspan class=\"letter\" style=\"--index: 6\" aria-hidden=\"true\">を\u003c/span>\n  \u003cspan class=\"letter\" style=\"--index: 7\" aria-hidden=\"true\">。\u003c/span>\n\u003c/p>\n\n\n\u003c/body>\n\u003c/html>","code":{"html":"\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .stagger-demo { font-size: 28px; font-weight: 700; letter-spacing: 0.06em; }\n\u003c/style>\n\u003cp class=\"stagger-demo stagger-text\" aria-label=\"デザインの力を。\">\n  \u003cspan class=\"letter\" style=\"--index: 0\" aria-hidden=\"true\">デ\u003c/span>\n  \u003cspan class=\"letter\" style=\"--index: 1\" aria-hidden=\"true\">ザ\u003c/span>\n  \u003cspan class=\"letter\" style=\"--index: 2\" aria-hidden=\"true\">イ\u003c/span>\n  \u003cspan class=\"letter\" style=\"--index: 3\" aria-hidden=\"true\">ン\u003c/span>\n  \u003cspan class=\"letter\" style=\"--index: 4\" aria-hidden=\"true\">の\u003c/span>\n  \u003cspan class=\"letter\" style=\"--index: 5\" aria-hidden=\"true\">力\u003c/span>\n  \u003cspan class=\"letter\" style=\"--index: 6\" aria-hidden=\"true\">を\u003c/span>\n  \u003cspan class=\"letter\" style=\"--index: 7\" aria-hidden=\"true\">。\u003c/span>\n\u003c/p>","css":"/* --index × calc() でスタガー（時間差）を作る定石パターン */\n.stagger-text {\n  display: inline-flex;\n}\n\n.stagger-text .letter {\n  display: inline-block;\n  opacity: 0;\n  transform: translateY(0.6em) rotate(6deg);\n  animation: letter-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;\n  animation-delay: calc(var(--index) * 0.05s);\n}\n\n@keyframes letter-in {\n  to {\n    opacity: 1;\n    transform: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .stagger-text .letter {\n    animation: none;\n    opacity: 1;\n    transform: none;\n  }\n}","js":""}},{"id":"transition-view-transition-fade","name":"View Transitions パネル切替","nameEn":"View Transition Panel Switch","category":"transition","tags":["view-transitions","タブ切替","クロスフェード","プログレッシブエンハンスメント"],"description":"view-transition-name を与えた要素の old/new 疑似要素にアニメーションを当て、コンテンツ切替を滑らかにモーフィングさせる。MPA なら @view-transition { navigation: auto } でページ遷移にも適用できる。","usage":"タブ切替・絞り込みUI・ギャラリーの画像切替に。静的複数ページ構成ならページ遷移のクロスフェードにも使える。","browserNotes":"View Transitions API は Chrome/Edge 111+・Safari 18+。未対応ブラウザ（Firefox 等）ではアニメーションなしの即時切替にフォールバックする。","source":{"type":"research","url":"https://developer.chrome.com/docs/web-platform/view-transitions/cross-document","title":"Cross-document view transitions for multi-page applications — Chrome for Developers"},"addedAt":"2026-07-07","js":true,"demoDoc":"\u003c!doctype html>\n\u003chtml lang=\"ja\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cstyle>\n  *, *::before, *::after { box-sizing: border-box; margin: 0; }\n  html, body { height: 100%; }\n  body {\n    display: grid;\n    place-items: center;\n    padding: 24px;\n    overflow: hidden;\n    font-family: \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans JP\", sans-serif;\n    background: #f6f7f9;\n    color: #1b1c20;\n  }\n\u003c/style>\n\u003cstyle>\n/* 対象要素に view-transition-name を与え、old/new 疑似要素にアニメを当てる */\n.vt-panel {\n  view-transition-name: vt-panel;\n}\n\n::view-transition-old(vt-panel) {\n  animation: vt-leave 0.35s cubic-bezier(0.4, 0, 1, 1) both;\n}\n\n::view-transition-new(vt-panel) {\n  animation: vt-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;\n}\n\n@keyframes vt-leave {\n  to { opacity: 0; transform: translateY(-14px); }\n}\n\n@keyframes vt-enter {\n  from { opacity: 0; transform: translateY(18px); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  ::view-transition-group(*),\n  ::view-transition-old(*),\n  ::view-transition-new(*) {\n    animation: none !important;\n  }\n}\n\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .vt-panel {\n    display: grid;\n    place-items: center;\n    width: 220px;\n    height: 120px;\n    border-radius: 14px;\n    color: #fff;\n    font-weight: 700;\n    letter-spacing: 0.1em;\n    background: linear-gradient(135deg, #4f46e5, #7c3aed);\n  }\n  .vt-panel.is-b { background: linear-gradient(135deg, #0ea5e9, #10b981); }\n\u003c/style>\n\u003cdiv class=\"vt-panel\">DESIGN\u003c/div>\n\n\u003cscript>\n// 2.4秒ごとに View Transitions API でパネルを切り替える（非対応ブラウザは即時切替）\nconst panel = document.querySelector('.vt-panel');\nconst states = ['DESIGN', 'DEVELOP'];\nlet index = 0;\n\nsetInterval(() => {\n  index = (index + 1) % states.length;\n  const apply = () => {\n    panel.textContent = states[index];\n    panel.classList.toggle('is-b', index === 1);\n  };\n  if (document.startViewTransition) {\n    document.startViewTransition(apply);\n  } else {\n    apply();\n  }\n}, 2400);\n\n\u003c/script>\n\u003c/body>\n\u003c/html>","code":{"html":"\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .vt-panel {\n    display: grid;\n    place-items: center;\n    width: 220px;\n    height: 120px;\n    border-radius: 14px;\n    color: #fff;\n    font-weight: 700;\n    letter-spacing: 0.1em;\n    background: linear-gradient(135deg, #4f46e5, #7c3aed);\n  }\n  .vt-panel.is-b { background: linear-gradient(135deg, #0ea5e9, #10b981); }\n\u003c/style>\n\u003cdiv class=\"vt-panel\">DESIGN\u003c/div>","css":"/* 対象要素に view-transition-name を与え、old/new 疑似要素にアニメを当てる */\n.vt-panel {\n  view-transition-name: vt-panel;\n}\n\n::view-transition-old(vt-panel) {\n  animation: vt-leave 0.35s cubic-bezier(0.4, 0, 1, 1) both;\n}\n\n::view-transition-new(vt-panel) {\n  animation: vt-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;\n}\n\n@keyframes vt-leave {\n  to { opacity: 0; transform: translateY(-14px); }\n}\n\n@keyframes vt-enter {\n  from { opacity: 0; transform: translateY(18px); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  ::view-transition-group(*),\n  ::view-transition-old(*),\n  ::view-transition-new(*) {\n    animation: none !important;\n  }\n}","js":"// 2.4秒ごとに View Transitions API でパネルを切り替える（非対応ブラウザは即時切替）\nconst panel = document.querySelector('.vt-panel');\nconst states = ['DESIGN', 'DEVELOP'];\nlet index = 0;\n\nsetInterval(() => {\n  index = (index + 1) % states.length;\n  const apply = () => {\n    panel.textContent = states[index];\n    panel.classList.toggle('is-b', index === 1);\n  };\n  if (document.startViewTransition) {\n    document.startViewTransition(apply);\n  } else {\n    apply();\n  }\n}, 2400);"}},{"id":"scroll-reveal-fade-up","name":"フェードアップ出現（スタッガー）","nameEn":"Fade Up Reveal (Stagger)","category":"scroll-reveal","tags":["fade","stagger","IntersectionObserver","LP定番"],"description":"スクロールで要素が下からふわっと出現する定番演出。兄弟要素は transition-delay で時間差（スタッガー）をつける。","usage":"LPの各セクション見出し・カード群の出現に。is-visible 付与型なので任意の要素に流用できる。","browserNotes":"","source":{"type":"original","url":null,"title":null},"addedAt":"2026-07-06","js":true,"demoDoc":"\u003c!doctype html>\n\u003chtml lang=\"ja\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cstyle>\n  *, *::before, *::after { box-sizing: border-box; margin: 0; }\n  html, body { height: 100%; }\n  body {\n    display: grid;\n    place-items: center;\n    padding: 24px;\n    overflow: hidden;\n    font-family: \"Hiragino Kaku Gothic ProN\", \"Hiragino Sans\", \"Yu Gothic\", \"Noto Sans JP\", sans-serif;\n    background: #f6f7f9;\n    color: #1b1c20;\n  }\n\u003c/style>\n\u003cstyle>\n/* スクロールで .is-visible が付与されたら下からフェードイン */\n.reveal-item {\n  opacity: 0;\n  transform: translateY(24px);\n  transition:\n    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),\n    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.reveal-item.is-visible {\n  opacity: 1;\n  transform: none;\n}\n\n/* 兄弟要素に時間差（スタッガー） */\n.reveal-item:nth-child(2) { transition-delay: 0.12s; }\n.reveal-item:nth-child(3) { transition-delay: 0.24s; }\n\n@media (prefers-reduced-motion: reduce) {\n  .reveal-item {\n    transition: none;\n    opacity: 1;\n    transform: none;\n  }\n}\n\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .reveal-group { display: grid; gap: 12px; text-align: center; }\n  .reveal-item { font-size: 20px; font-weight: 700; letter-spacing: 0.05em; }\n\u003c/style>\n\u003cdiv class=\"reveal-group\">\n  \u003cp class=\"reveal-item\">洗練された\u003c/p>\n  \u003cp class=\"reveal-item\">CSSアニメーションを\u003c/p>\n  \u003cp class=\"reveal-item\">ストックする\u003c/p>\n\u003c/div>\n\n\u003cscript>\n// 要素がビューポートに20%入ったら .is-visible を付与（1回だけ）\nconst observer = new IntersectionObserver((entries) => {\n  for (const entry of entries) {\n    if (entry.isIntersecting) {\n      entry.target.classList.add('is-visible');\n      observer.unobserve(entry.target);\n    }\n  }\n}, { threshold: 0.2 });\n\ndocument.querySelectorAll('.reveal-item').forEach((el) => observer.observe(el));\n\n\u003c/script>\n\u003c/body>\n\u003c/html>","code":{"html":"\u003cstyle>\n  /* デモ用の見た目（コピー対象は style.css のみ） */\n  .reveal-group { display: grid; gap: 12px; text-align: center; }\n  .reveal-item { font-size: 20px; font-weight: 700; letter-spacing: 0.05em; }\n\u003c/style>\n\u003cdiv class=\"reveal-group\">\n  \u003cp class=\"reveal-item\">洗練された\u003c/p>\n  \u003cp class=\"reveal-item\">CSSアニメーションを\u003c/p>\n  \u003cp class=\"reveal-item\">ストックする\u003c/p>\n\u003c/div>","css":"/* スクロールで .is-visible が付与されたら下からフェードイン */\n.reveal-item {\n  opacity: 0;\n  transform: translateY(24px);\n  transition:\n    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),\n    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.reveal-item.is-visible {\n  opacity: 1;\n  transform: none;\n}\n\n/* 兄弟要素に時間差（スタッガー） */\n.reveal-item:nth-child(2) { transition-delay: 0.12s; }\n.reveal-item:nth-child(3) { transition-delay: 0.24s; }\n\n@media (prefers-reduced-motion: reduce) {\n  .reveal-item {\n    transition: none;\n    opacity: 1;\n    transform: none;\n  }\n}","js":"// 要素がビューポートに20%入ったら .is-visible を付与（1回だけ）\nconst observer = new IntersectionObserver((entries) => {\n  for (const entry of entries) {\n    if (entry.isIntersecting) {\n      entry.target.classList.add('is-visible');\n      observer.unobserve(entry.target);\n    }\n  }\n}, { threshold: 0.2 });\n\ndocument.querySelectorAll('.reveal-item').forEach((el) => observer.observe(el));"}}];
+
+(function () {
+  'use strict';
+  var state = { category: 'all', query: '' };
+  var grid = document.getElementById('grid');
+  var empty = document.getElementById('empty');
+  var searchInput = document.getElementById('search');
+  var cards = [];
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  // ---- クリップボード（fallback つき）----
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, btn) {
+    function done(ok) {
+      btn.textContent = ok ? 'コピーしました' : 'コピー失敗';
+      btn.classList.add(ok ? 'is-copied' : 'is-failed');
+      setTimeout(function () {
+        btn.textContent = btn.dataset.label;
+        btn.classList.remove('is-copied', 'is-failed');
+      }, 1400);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  function copyButton(label, getText) {
+    var btn = el('button', 'copy-btn', label);
+    btn.type = 'button';
+    btn.dataset.label = label;
+    btn.addEventListener('click', function () { copyText(getText(), btn); });
+    return btn;
+  }
+
+  function codeBlock(label, text) {
+    var wrap = el('div', 'code-block');
+    var head = el('div', 'code-head');
+    head.appendChild(el('span', 'code-label', label));
+    head.appendChild(copyButton('コピー', function () { return text; }));
+    wrap.appendChild(head);
+    var pre = el('pre', 'code-pre');
+    pre.appendChild(el('code', null, text));
+    wrap.appendChild(pre);
+    return wrap;
+  }
+
+  // ---- デモ iframe（遅延マウント・リプレイは差し替えで確実に初期状態から）----
+  function mountIframe(container) {
+    var old = container.querySelector('iframe');
+    if (old) container.removeChild(old);
+    var frame = document.createElement('iframe');
+    frame.className = 'demo-frame';
+    frame.title = 'デモ';
+    frame.srcdoc = container.__doc;
+    container.insertBefore(frame, container.firstChild);
+  }
+
+  var demoObserver = ('IntersectionObserver' in window)
+    ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          if (!entry.target.__mounted) {
+            entry.target.__mounted = true;
+            mountIframe(entry.target);
+          }
+          demoObserver.unobserve(entry.target);
+        });
+      }, { rootMargin: '200px 0px' })
+    : null;
+
+  // ---- カード生成 ----
+  function combinedSnippet(item) {
+    var out = item.code.html + '\n\n<style>\n' + item.code.css + '\n</style>';
+    if (item.code.js) out += '\n\n<script>\n' + item.code.js + '\n<' + '/script>';
+    return out;
+  }
+
+  function buildCard(item) {
+    var card = el('article', 'card');
+    card.dataset.category = item.category;
+    card.dataset.search = (item.id + ' ' + item.name + ' ' + item.nameEn + ' ' + item.tags.join(' ') + ' ' + item.description).toLowerCase();
+
+    var demo = el('div', 'demo');
+    demo.__doc = item.demoDoc;
+    var replay = el('button', 'replay', '↻');
+    replay.type = 'button';
+    replay.title = 'リプレイ';
+    replay.addEventListener('click', function () {
+      demo.__mounted = true;
+      mountIframe(demo);
+    });
+    demo.appendChild(replay);
+    card.appendChild(demo);
+    if (demoObserver) demoObserver.observe(demo);
+    else { demo.__mounted = true; mountIframe(demo); }
+
+    var body = el('div', 'body');
+
+    var badges = el('div', 'badges');
+    badges.appendChild(el('span', 'badge', item.categoryLabel));
+    if (item.js) badges.appendChild(el('span', 'badge js', 'JSあり'));
+    body.appendChild(badges);
+
+    var title = el('h2', 'title', item.name);
+    if (item.nameEn) title.appendChild(el('small', null, item.nameEn));
+    body.appendChild(title);
+
+    body.appendChild(el('p', 'desc', item.description));
+    if (item.usage) body.appendChild(el('p', 'usage', item.usage));
+    if (item.browserNotes) body.appendChild(el('p', 'notes', item.browserNotes));
+
+    var chips = el('div', 'chips');
+    item.tags.forEach(function (tag) {
+      var chip = el('button', 'chip', tag);
+      chip.type = 'button';
+      chip.addEventListener('click', function () {
+        searchInput.value = tag;
+        state.query = tag;
+        applyFilter();
+      });
+      chips.appendChild(chip);
+    });
+    body.appendChild(chips);
+
+    var metaRow = el('div', 'meta-row');
+    if (item.source.url) {
+      var link = el('a', null, item.source.title || item.source.url);
+      link.href = item.source.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      metaRow.appendChild(link);
+    } else {
+      metaRow.appendChild(el('span', null, 'オリジナル実装'));
+    }
+    metaRow.appendChild(el('span', null, item.addedAt));
+    body.appendChild(metaRow);
+    card.appendChild(body);
+
+    var codeWrap = el('div', 'code');
+    var details = el('details');
+    details.appendChild(el('summary', null, 'コードを見る'));
+    var inner = el('div', 'code-inner');
+    inner.appendChild(codeBlock('HTML', item.code.html));
+    inner.appendChild(codeBlock('CSS', item.code.css));
+    if (item.code.js) inner.appendChild(codeBlock('JS', item.code.js));
+    inner.appendChild(copyButton('まとめてコピー', function () { return combinedSnippet(item); })).classList.add('copy-all');
+    details.appendChild(inner);
+    codeWrap.appendChild(details);
+    card.appendChild(codeWrap);
+
+    return card;
+  }
+
+  // ---- フィルタ ----
+  function applyFilter() {
+    var q = state.query.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var okCategory = state.category === 'all' || card.dataset.category === state.category;
+      var okQuery = !q || card.dataset.search.indexOf(q) !== -1;
+      var show = okCategory && okQuery;
+      card.classList.toggle('is-hidden', !show);
+      if (show) shown++;
+    });
+    empty.classList.toggle('is-hidden', shown !== 0);
+  }
+
+  document.getElementById('tabs').addEventListener('click', function (e) {
+    var tab = e.target.closest('.tab');
+    if (!tab) return;
+    document.querySelectorAll('.tab').forEach(function (t) { t.classList.remove('is-active'); });
+    tab.classList.add('is-active');
+    state.category = tab.dataset.category;
+    applyFilter();
+  });
+
+  searchInput.addEventListener('input', function () {
+    state.query = searchInput.value;
+    applyFilter();
+  });
+
+  // ---- 初期描画 ----
+  var labels = {"hover":"ホバー","text":"テキスト","scroll-reveal":"スクロール出現","loading":"ローディング","background-decoration":"背景・あしらい","transition":"トランジション","micro-interaction":"マイクロインタラクション"};
+  STOCK.forEach(function (item) {
+    item.categoryLabel = labels[item.category] || item.category;
+    var card = buildCard(item);
+    cards.push(card);
+    grid.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* --index × calc() でスタガー（時間差）を作る定石パターン */
+.stagger-text {
+  display: inline-flex;
+}
+
+.stagger-text .letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.6em) rotate(6deg);
+  animation: letter-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--index) * 0.05s);
+}
+
+@keyframes letter-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger-text .letter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

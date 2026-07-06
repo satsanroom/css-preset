@@ -1,0 +1,192 @@
+{
+  "total": 11,
+  "lastAdded": "2026-07-07",
+  "byCategory": {
+    "hover": 2,
+    "text": 1,
+    "scroll-reveal": 3,
+    "loading": 1,
+    "background-decoration": 2,
+    "transition": 1,
+    "micro-interaction": 1
+  },
+  "items": [
+    {
+      "id": "background-decoration-aurora",
+      "name": "オーロラグラデーション背景",
+      "nameEn": "Aurora Gradient Background",
+      "category": "background-decoration",
+      "tags": [
+        "gradient",
+        "blur",
+        "hue-rotate",
+        "FV背景",
+        "CSSのみ"
+      ],
+      "description": "ぼかした光のレイヤーを互いに異なる周期で漂わせ、繰り返しを感じさせない有機的な背景を作る。周期をずらすのが単調さ回避の本質。",
+      "sourceUrl": "https://daltonwalsh.com/blog/aurora-css-background-effect/",
+      "addedAt": "2026-07-07",
+      "js": false
+    },
+    {
+      "id": "background-decoration-marquee",
+      "name": "無限マーキー（ロゴ・キーワード帯）",
+      "nameEn": "Infinite Marquee",
+      "category": "background-decoration",
+      "tags": [
+        "marquee",
+        "keyframes",
+        "mask-image",
+        "CSSのみ"
+      ],
+      "description": "トラックを2つ複製し、flex の gap 込みの距離を translateX で流し続ける継ぎ目のない無限ループ。両端は mask-image のグラデーションでフェードさせる。",
+      "sourceUrl": "https://ryanmulligan.dev/blog/css-marquee/",
+      "addedAt": "2026-07-07",
+      "js": false
+    },
+    {
+      "id": "hover-3d-push-button",
+      "name": "3Dプッシュボタン",
+      "nameEn": "Magical 3D Push Button",
+      "category": "hover",
+      "tags": [
+        "button",
+        "3層構造",
+        "非対称transition",
+        "CTA向け"
+      ],
+      "description": "影・縁・前面の3層構造で、前面だけが動いて押し込みの立体感を作る。hover は速くバネ感を持って反応し、離脱はゆっくり戻る非対称 transition が核心。",
+      "sourceUrl": "https://www.joshwcomeau.com/animation/3d-button/",
+      "addedAt": "2026-07-07",
+      "js": false
+    },
+    {
+      "id": "hover-underline-flow",
+      "name": "下線が左から流れるリンクホバー",
+      "nameEn": "Flowing Underline Link Hover",
+      "category": "hover",
+      "tags": [
+        "link",
+        "background-size",
+        "複数行対応",
+        "LP定番"
+      ],
+      "description": "background-image で描いた下線を background-size と position の切替で動かす。線が左から入り、離脱時は右へ抜ける非対称の動き。複数行のテキストリンクにもそのまま効く。",
+      "sourceUrl": "https://ics.media/entry/240801/",
+      "addedAt": "2026-07-07",
+      "js": false
+    },
+    {
+      "id": "loading-spinner-steps",
+      "name": "単一要素スピナー（8段階回転）",
+      "nameEn": "Single Element Steps Spinner",
+      "category": "loading",
+      "tags": [
+        "spinner",
+        "steps",
+        "conic-gradient",
+        "追加DOM不要"
+      ],
+      "description": "div 1個で iOS 風の8本バースピナーを作る。conic-gradient のマスクで末尾に向かって薄くし、steps(8) でカチカチとした計器らしい回転にする。",
+      "sourceUrl": "https://css-tricks.com/single-element-loaders-the-spinner/",
+      "addedAt": "2026-07-07",
+      "js": false
+    },
+    {
+      "id": "micro-interaction-hamburger-morph",
+      "name": "ハンバーガー→✕ 変形ボタン",
+      "nameEn": "Hamburger to X Morph",
+      "category": "micro-interaction",
+      "tags": [
+        "menu",
+        "morph",
+        "classトグル",
+        "SPナビ"
+      ],
+      "description": "3本線を最初から中央基準で配置しておき、クラストグルで上下の線を rotate、中央線を opacity で消して ✕ に変形する。中央基準の座標設計が崩れない morph の核心。",
+      "sourceUrl": "https://ics.media/entry/15130/",
+      "addedAt": "2026-07-07",
+      "js": true
+    },
+    {
+      "id": "scroll-reveal-blur",
+      "name": "ブラーリビール（ぽわっと出現）",
+      "nameEn": "Blur Reveal",
+      "category": "scroll-reveal",
+      "tags": [
+        "blur",
+        "filter",
+        "IntersectionObserver",
+        "高級感"
+      ],
+      "description": "opacity + blur + わずかな scale で「ぽわっと」焦点が合うように出現する。移動を伴わないため落ち着いた高級感が出る。",
+      "sourceUrl": "https://ics.media/entry/250221/",
+      "addedAt": "2026-07-07",
+      "js": true
+    },
+    {
+      "id": "scroll-reveal-clip-image",
+      "name": "クリップパス画像リビール",
+      "nameEn": "Clip-Path Image Reveal",
+      "category": "scroll-reveal",
+      "tags": [
+        "clip-path",
+        "画像向け",
+        "IntersectionObserver",
+        "scale併用"
+      ],
+      "description": "clip-path: inset() で画像が上から下へめくれるように出現する。内側の画像に scale(1.08)→1 を併用して奥行きを出す。",
+      "sourceUrl": "https://ishadeed.com/article/clip-path/",
+      "addedAt": "2026-07-07",
+      "js": true
+    },
+    {
+      "id": "text-stagger-letters",
+      "name": "1文字ずつ出現するテキスト",
+      "nameEn": "Per-letter Staggered Text",
+      "category": "text",
+      "tags": [
+        "stagger",
+        "カスタムプロパティ",
+        "見出し向け",
+        "FV演出"
+      ],
+      "description": "各文字に --index を渡し、animation-delay: calc(var(--index) * 0.05s) で波及させるスタガーの定石。本文は aria-label で読ませ、装飾スパンは aria-hidden にする。",
+      "sourceUrl": "https://ics.media/entry/250131/",
+      "addedAt": "2026-07-07",
+      "js": false
+    },
+    {
+      "id": "transition-view-transition-fade",
+      "name": "View Transitions パネル切替",
+      "nameEn": "View Transition Panel Switch",
+      "category": "transition",
+      "tags": [
+        "view-transitions",
+        "タブ切替",
+        "クロスフェード",
+        "プログレッシブエンハンスメント"
+      ],
+      "description": "view-transition-name を与えた要素の old/new 疑似要素にアニメーションを当て、コンテンツ切替を滑らかにモーフィングさせる。MPA なら @view-transition { navigation: auto } でページ遷移にも適用できる。",
+      "sourceUrl": "https://developer.chrome.com/docs/web-platform/view-transitions/cross-document",
+      "addedAt": "2026-07-07",
+      "js": true
+    },
+    {
+      "id": "scroll-reveal-fade-up",
+      "name": "フェードアップ出現（スタッガー）",
+      "nameEn": "Fade Up Reveal (Stagger)",
+      "category": "scroll-reveal",
+      "tags": [
+        "fade",
+        "stagger",
+        "IntersectionObserver",
+        "LP定番"
+      ],
+      "description": "スクロールで要素が下からふわっと出現する定番演出。兄弟要素は transition-delay で時間差（スタッガー）をつける。",
+      "sourceUrl": null,
+      "addedAt": "2026-07-06",
+      "js": true
+    }
+  ]
+}

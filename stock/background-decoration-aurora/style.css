@@ -1,0 +1,40 @@
+/* ぼかした光を異なる周期で漂わせる。周期の重なりがズレ続けるので繰り返しを知覚させない */
+.aurora {
+  position: relative;
+  overflow: hidden;
+  background: #0d0f1e;
+}
+
+.aurora-veil {
+  position: absolute;
+  inset: -20%;
+  filter: blur(48px);
+}
+
+.aurora-glow {
+  position: absolute;
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.55;
+  animation:
+    aurora-drift 15s ease-in-out infinite alternate,
+    aurora-hue 12s linear infinite alternate;
+}
+
+/* レイヤーごとに周期をずらす */
+.aurora-glow:nth-child(1) { top: -10%; left: -10%; background: #4f46e5; }
+.aurora-glow:nth-child(2) { top: 25%; right: -15%; background: #0ea5e9; animation-duration: 19s, 16s; }
+.aurora-glow:nth-child(3) { bottom: -20%; left: 10%; background: #d946ef; animation-duration: 25s, 21s; }
+
+@keyframes aurora-drift {
+  to { transform: translate3d(22%, 16%, 0) scale(1.25); }
+}
+
+@keyframes aurora-hue {
+  to { filter: hue-rotate(55deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-glow { animation: none; }
+}

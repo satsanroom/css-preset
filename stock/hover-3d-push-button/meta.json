@@ -1,0 +1,18 @@
+{
+  "id": "hover-3d-push-button",
+  "name": "3Dプッシュボタン",
+  "nameEn": "Magical 3D Push Button",
+  "category": "hover",
+  "tags": ["button", "3層構造", "非対称transition", "CTA向け"],
+  "description": "影・縁・前面の3層構造で、前面だけが動いて押し込みの立体感を作る。hover は速くバネ感を持って反応し、離脱はゆっくり戻る非対称 transition が核心。",
+  "source": {
+    "type": "research",
+    "url": "https://www.joshwcomeau.com/animation/3d-button/",
+    "title": "Building a Magical 3D Button with HTML and CSS — Josh W. Comeau"
+  },
+  "addedAt": "2026-07-07",
+  "js": false,
+  "reducedMotion": true,
+  "browserNotes": "",
+  "usage": "LPのCTAボタンに。hsl の色相を変えるだけでブランドカラーに合わせられる。ホバー/クリックで動作確認。"
+}

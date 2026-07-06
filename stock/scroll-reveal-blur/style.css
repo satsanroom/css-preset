@@ -1,0 +1,28 @@
+/* 移動なし。blur とわずかな scale で「焦点が合う」ように出現させる */
+.blur-reveal {
+  opacity: 0;
+  filter: blur(12px);
+  transform: scale(1.04);
+  transition:
+    opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1),
+    filter 0.9s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.blur-reveal.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+/* 兄弟要素に時間差をつける場合は transition-delay を足す */
+.blur-reveal:nth-child(2) { transition-delay: 0.15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blur-reveal {
+    transition: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}

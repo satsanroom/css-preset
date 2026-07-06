@@ -1,0 +1,32 @@
+/* 本体と ::before の十字バーを45度ずらして8本にし、conic マスクで減衰させる */
+.spinner {
+  width: 48px;
+  aspect-ratio: 1;
+  display: grid;
+  -webkit-mask: conic-gradient(from 22deg, #0003, #000);
+  mask: conic-gradient(from 22deg, #0003, #000);
+  animation: spinner-rotate 1s steps(8) infinite;
+}
+
+.spinner,
+.spinner::before {
+  --bar: linear-gradient(currentColor 0 0) 50%;
+  background:
+    var(--bar) / 34% 8% space no-repeat,
+    var(--bar) / 8% 34% no-repeat space;
+}
+
+.spinner::before {
+  content: "";
+  transform: rotate(45deg);
+}
+
+/* steps(8) にすることで滑らかではなく計器らしいカチカチした回転になる */
+@keyframes spinner-rotate {
+  to { transform: rotate(1turn); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* ローダーは動きに意味があるため、止めずに大きく減速する */
+  .spinner { animation-duration: 3s; }
+}

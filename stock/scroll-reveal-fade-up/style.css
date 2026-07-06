@@ -1,0 +1,25 @@
+/* スクロールで .is-visible が付与されたら下からフェードイン */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 兄弟要素に時間差（スタッガー） */
+.reveal-item:nth-child(2) { transition-delay: 0.12s; }
+.reveal-item:nth-child(3) { transition-delay: 0.24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "transition-view-transition-fade",
+  "name": "View Transitions パネル切替",
+  "nameEn": "View Transition Panel Switch",
+  "category": "transition",
+  "tags": ["view-transitions", "タブ切替", "クロスフェード", "プログレッシブエンハンスメント"],
+  "description": "view-transition-name を与えた要素の old/new 疑似要素にアニメーションを当て、コンテンツ切替を滑らかにモーフィングさせる。MPA なら @view-transition { navigation: auto } でページ遷移にも適用できる。",
+  "source": {
+    "type": "research",
+    "url": "https://developer.chrome.com/docs/web-platform/view-transitions/cross-document",
+    "title": "Cross-document view transitions for multi-page applications — Chrome for Developers"
+  },
+  "addedAt": "2026-07-07",
+  "js": true,
+  "reducedMotion": true,
+  "browserNotes": "View Transitions API は Chrome/Edge 111+・Safari 18+。未対応ブラウザ（Firefox 等）ではアニメーションなしの即時切替にフォールバックする。",
+  "usage": "タブ切替・絞り込みUI・ギャラリーの画像切替に。静的複数ページ構成ならページ遷移のクロスフェードにも使える。"
+}

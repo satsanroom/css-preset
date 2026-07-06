@@ -1,0 +1,18 @@
+{
+  "id": "micro-interaction-hamburger-morph",
+  "name": "ハンバーガー→✕ 変形ボタン",
+  "nameEn": "Hamburger to X Morph",
+  "category": "micro-interaction",
+  "tags": ["menu", "morph", "classトグル", "SPナビ"],
+  "description": "3本線を最初から中央基準で配置しておき、クラストグルで上下の線を rotate、中央線を opacity で消して ✕ に変形する。中央基準の座標設計が崩れない morph の核心。",
+  "source": {
+    "type": "research",
+    "url": "https://ics.media/entry/15130/",
+    "title": "CSSアニメーションで実現！ コピペで使えるマイクロインタラクション — ICS MEDIA"
+  },
+  "addedAt": "2026-07-07",
+  "js": true,
+  "reducedMotion": true,
+  "browserNotes": "",
+  "usage": "SPメニューの開閉ボタンに。クリックで開閉をトグル（デモもクリックで動作確認）。"
+}

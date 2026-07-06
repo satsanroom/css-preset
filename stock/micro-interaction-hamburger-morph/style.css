@@ -1,0 +1,34 @@
+/* 3本線を最初から中央基準で配置しておくと、回転しても崩れない */
+.menu-btn {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 10px;
+  background: #1b1c20;
+  cursor: pointer;
+}
+
+.menu-btn span {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 24px;
+  height: 2px;
+  margin-top: -1px;
+  background: #fff;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease-out;
+}
+
+.menu-btn span:nth-child(1) { transform: translateY(-8px); }
+.menu-btn span:nth-child(3) { transform: translateY(8px); }
+
+.menu-btn.is-open span:nth-child(1) { transform: rotate(45deg); }
+.menu-btn.is-open span:nth-child(2) { opacity: 0; }
+.menu-btn.is-open span:nth-child(3) { transform: rotate(-45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-btn span { transition: none; }
+}

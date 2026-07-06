@@ -1,0 +1,28 @@
+/* 対象要素に view-transition-name を与え、old/new 疑似要素にアニメを当てる */
+.vt-panel {
+  view-transition-name: vt-panel;
+}
+
+::view-transition-old(vt-panel) {
+  animation: vt-leave 0.35s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(vt-panel) {
+  animation: vt-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vt-leave {
+  to { opacity: 0; transform: translateY(-14px); }
+}
+
+@keyframes vt-enter {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

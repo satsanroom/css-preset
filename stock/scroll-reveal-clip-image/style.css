@@ -1,0 +1,27 @@
+/* clip-path が上から下へ開き、内側は軽い scale で奥行きを出す */
+.clip-reveal {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.1s cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.clip-reveal > * {
+  transform: scale(1.08);
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.clip-reveal.is-visible {
+  clip-path: inset(0);
+}
+
+.clip-reveal.is-visible > * {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clip-reveal,
+  .clip-reveal > * {
+    transition: none;
+    clip-path: none;
+    transform: none;
+  }
+}

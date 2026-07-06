@@ -1,0 +1,18 @@
+{
+  "id": "hover-underline-flow",
+  "name": "下線が左から流れるリンクホバー",
+  "nameEn": "Flowing Underline Link Hover",
+  "category": "hover",
+  "tags": ["link", "background-size", "複数行対応", "LP定番"],
+  "description": "background-image で描いた下線を background-size と position の切替で動かす。線が左から入り、離脱時は右へ抜ける非対称の動き。複数行のテキストリンクにもそのまま効く。",
+  "source": {
+    "type": "research",
+    "url": "https://ics.media/entry/240801/",
+    "title": "HTMLとCSSでつくる！ リンクテキストのホバー時アニメーション11選 — ICS MEDIA"
+  },
+  "addedAt": "2026-07-07",
+  "js": false,
+  "reducedMotion": true,
+  "browserNotes": "",
+  "usage": "ナビゲーション・本文中のテキストリンクに。border-bottom と違い複数行でも破綻しない。ホバーで動作確認。"
+}

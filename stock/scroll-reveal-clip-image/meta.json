@@ -1,0 +1,18 @@
+{
+  "id": "scroll-reveal-clip-image",
+  "name": "クリップパス画像リビール",
+  "nameEn": "Clip-Path Image Reveal",
+  "category": "scroll-reveal",
+  "tags": ["clip-path", "画像向け", "IntersectionObserver", "scale併用"],
+  "description": "clip-path: inset() で画像が上から下へめくれるように出現する。内側の画像に scale(1.08)→1 を併用して奥行きを出す。",
+  "source": {
+    "type": "research",
+    "url": "https://ishadeed.com/article/clip-path/",
+    "title": "Understanding Clip Path in CSS — Ahmad Shadeed"
+  },
+  "addedAt": "2026-07-07",
+  "js": true,
+  "reducedMotion": true,
+  "browserNotes": "",
+  "usage": "LPの実績写真・イメージ写真の出現に。inset() の動かす辺を変えるとリビール方向を制御できる。"
+}
