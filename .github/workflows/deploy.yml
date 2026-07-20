@@ -16,7 +16,26 @@ jobs:
       - uses: actions/checkout@v4
 
       # main の内容をそのまま www/css-preset/ へ差分同期
+      # （さくらのFTPSデータ接続が稀に切れるため、失敗時は1回だけ自動リトライ）
       - name: FTP deploy
+        id: ftp1
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: satsanroom.sakura.ne.jp
+          username: ${{ secrets.SAKURA_FTP_USERNAME }}
+          password: ${{ secrets.SAKURA_FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: www/css-preset/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            README.md
+            cowork/**
+
+      - name: FTP deploy（リトライ）
+        if: steps.ftp1.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: satsanroom.sakura.ne.jp
